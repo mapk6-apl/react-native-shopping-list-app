@@ -3,4 +3,11 @@
     id: string; 
     name: string; 
     quantity: number; 
-    isPurchased: boolean; }
+    isPurchased: boolean; 
+}
+
+//Structure of our global Redux state 
+export interface ShoppingListState { 
+    items: ShoppingItem[];
+    error: string | null; 
+    }
