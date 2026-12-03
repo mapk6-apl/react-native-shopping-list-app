@@ -30,4 +30,24 @@ export const ItemInput: React.FC<ItemInputProps> = ({ onAddItem }) => {
         setQuantity('1');
     };
 
-
+    return (
+        <View style={styles.container}>
+            <TextInput
+                style={[styles.input, styles.nameInput]}
+                placeholder="Item name (e.g. Milk)"
+                value={name}
+                onChangeText={setName}
+            />
+            <TextInput
+                style={[styles.input, styles.quantityInput]}
+                placeholder="Qty"
+                value={quantity}
+                onChangeText={setQuantity}
+                keyboardType="numeric"
+            />
+            <TouchableOpacity style={styles.addButton} onPress={handleAdd}>
+                <Text style={styles.buttonText}>Add</Text>
+            </TouchableOpacity>
+        </View>
+    )
+};
