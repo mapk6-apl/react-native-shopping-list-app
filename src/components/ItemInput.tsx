@@ -29,3 +29,5 @@ export const ItemInput: React.FC<ItemInputProps> = ({ onAddItem }) => {
         setName('');
         setQuantity('1');
     };
+
+
