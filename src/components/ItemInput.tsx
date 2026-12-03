@@ -5,3 +5,27 @@ interface ItemInputProps {
     onAddItem: (name: string, quantity: number) => void;
 }
 
+export const ItemInput: React.FC<ItemInputProps> = ({ onAddItem }) => {
+    const [name, setName] = useState('');
+    const [quantity, setQuantity] = useState('1');
+
+    const handleAdd = () => {
+        const trimmedName = name.trim();
+        const parsedQuantity = parseInt(quantity, 10);
+
+        // Basic Validation
+        if (!trimmedName) {
+            Alert.alert('Invalid Input', 'Please enter an item name.');
+            return;
+        }
+
+        if (isNaN(parsedQuantity) || parsedQuantity <= 0) {
+            Alert.alert('Invalid Input', 'Please enter a valid quantity (1 or more).');
+            return;
+        }
+
+        // Call parent handler and reset local inputs
+        onAddItem(trimmedName, parsedQuantity);
+        setName('');
+        setQuantity('1');
+    };
