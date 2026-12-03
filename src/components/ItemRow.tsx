@@ -34,3 +34,12 @@ export const ItemRow: React.FC<ItemRowProps> = ({
     setEditQuantity(item.quantity.toString());
     setIsEditing(false);
   }; 
+
+  return(
+    <View style={[styles.row, item.isPurchased && styles.purchasedRow]}>
+      {/* Checkbox Toggle */}
+      <TouchableOpacity
+        style={styles.checkbox}
+        onPress={() => onTogglePurchased(item.id)}
+      ></TouchableOpacity>
+  )
