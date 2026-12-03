@@ -66,5 +66,34 @@ export const ItemRow: React.FC<ItemRowProps> = ({
                         <Text style={styles.btnText}>✕</Text>
                     </TouchableOpacity>
                 </View>
+            ) : (
+                /* Normal Display Mode */
+                <View style={styles.infoContainer}>
+                    <Text
+                        style={[
+                            styles.itemText,
+                            item.isPurchased && styles.purchasedText,
+                        ]}
+                    >
+                        {item.name} ({item.quantity})
+                    </Text>
 
-            )
+                    <View style={styles.actions}>
+                        <TouchableOpacity
+                            style={styles.editBtn}
+                            onPress={() => setIsEditing(true)}
+                        >
+                            <Text style={styles.btnText}>Edit</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                            style={styles.deleteBtn}
+                            onPress={() => onDeleteItem(item.id)}
+                        >
+                            <Text style={styles.btnText}>Delete</Text>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+            )}
+        </View>
+    );
+}
