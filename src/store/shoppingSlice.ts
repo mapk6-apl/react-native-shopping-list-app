@@ -43,3 +43,25 @@ export const shoppingSlice = createSlice({
         item.isPurchased = !item.isPurchased;
       }
     },
+    // Action to delete an item
+    deleteItem: (state, action: PayloadAction<string>) => {
+      state.items = state.items.filter((i) => i.id !== action.payload);
+    },
+
+    // Action to clear or set error feedback
+    setError: (state, action: PayloadAction<string | null>) => {
+      state.error = action.payload;
+    },
+  },
+});
+
+export const {
+  setItems,
+  addItem,
+  editItem,
+  togglePurchased,
+  deleteItem,
+  setError,
+} = shoppingSlice.actions;
+
+export default shoppingSlice.reducer;
