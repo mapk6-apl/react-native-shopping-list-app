@@ -53,37 +53,37 @@ export const ItemInput: React.FC<ItemInputProps> = ({ onAddItem }) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    marginBottom: 16,
-    gap: 8,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    backgroundColor: '#fff',
-    fontSize: 16,
-  },
-  nameInput: {
-    flex: 2,
-  },
-  quantityInput: {
-    flex: 1,
-    textAlign: 'center',
-  },
-  addButton: {
-    backgroundColor: '#007AFF',
-    borderRadius: 8,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-  },
-  buttonText: {
-    color: '#fff',
-    fontWeight: 'bold',
-    fontSize: 16,
-  },
+    container: {
+        flexDirection: 'row',
+        marginBottom: 16,
+        gap: 8,
+    },
+    input: {
+        borderWidth: 1,
+        borderColor: '#ccc',
+        borderRadius: 8,
+        paddingHorizontal: 12,
+        paddingVertical: 10,
+        backgroundColor: '#fff',
+        fontSize: 16,
+    },
+    nameInput: {
+        flex: 2,
+    },
+    quantityInput: {
+        flex: 1,
+        textAlign: 'center',
+    },
+    addButton: {
+        backgroundColor: '#007AFF',
+        borderRadius: 8,
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingHorizontal: 16,
+    },
+    buttonText: {
+        color: '#fff',
+        fontWeight: 'bold',
+        fontSize: 16,
+    },
 });
