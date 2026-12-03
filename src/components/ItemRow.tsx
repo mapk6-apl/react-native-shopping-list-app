@@ -33,4 +33,4 @@ export const ItemRow: React.FC<ItemRowProps> = ({
     setEditName(item.name);
     setEditQuantity(item.quantity.toString());
     setIsEditing(false);
-  };
+  }; 
