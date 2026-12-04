@@ -44,6 +44,22 @@ export const ShoppingListScreen: React.FC = () => {
                         </Text>
                     </View>
                 ) : (
-                    
+                    <FlatList
+                        data={items}
+                        keyExtractor={(item) => item.id}
+                        renderItem={({ item }) => (
+                            <ItemRow
+                                item={item}
+                                onTogglePurchased={handleTogglePurchased}
+                                onDeleteItem={handleDeleteItem}
+                                onEditItem={handleEditItem}
+                            />
+                        )}
+                        contentContainerStyle={styles.listContent}
+                    />
                 )}
-                )
+            </View>
+        </SafeAreaView>
+    );
+};
+
