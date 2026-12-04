@@ -1,15 +1,30 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { SafeAreaView, View, Text, FlatList, StyleSheet, StatusBar, } from 'react-native';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState } from '../store/store';
-import { addItem, editItem, deleteItem, togglePurchased, } from '../store/shoppingSlice';
+import { setItems, addItem, editItem, deleteItem, togglePurchased, } from '../store/shoppingSlice';
 import { ItemInput } from '../components/ItemInput';
 import { ItemRow } from '../components/ItemRow';
+import { saveItems, loadItems } from '../services/storage';
 
 export const ShoppingListScreen: React.FC = () => {
     // Extract items array from global Redux state
     const items = useSelector((state: RootState) => state.shoppingList.items);
     const dispatch = useDispatch();
+    const isInitialMount = useRef(true);
+
+    // 1. Load saved items from AsyncStorage on app startup
+    useEffect(() => {
+        const fetchStoredItems = async () => {
+            const storedItems = await loadItems();
+            if (storedItems.length > 0) {
+                dispatch(setItems(storedItems));
+            }
+        };
+
+        fetchStoredItems();
+    }, [dispatch]);
+
 
     const handleAddItem = (name: string, quantity: number) => {
         dispatch(addItem({ name, quantity }));
@@ -64,34 +79,34 @@ export const ShoppingListScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: '#f5f5f7',
-  },
-  container: {
-    flex: 1,
-    padding: 16,
-  },
-  headerTitle: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#1c1c1e',
-    marginBottom: 16,
-    textAlign: 'center',
-  },
-  emptyContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  emptyText: {
-    fontSize: 16,
-    color: '#8e8e93',
-    textAlign: 'center',
-  },
-  listContent: {
-    paddingBottom: 16,
-  },
+    safeArea: {
+        flex: 1,
+        backgroundColor: '#f5f5f7',
+    },
+    container: {
+        flex: 1,
+        padding: 16,
+    },
+    headerTitle: {
+        fontSize: 24,
+        fontWeight: 'bold',
+        color: '#1c1c1e',
+        marginBottom: 16,
+        textAlign: 'center',
+    },
+    emptyContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    emptyText: {
+        fontSize: 16,
+        color: '#8e8e93',
+        textAlign: 'center',
+    },
+    listContent: {
+        paddingBottom: 16,
+    },
 });
 
 
