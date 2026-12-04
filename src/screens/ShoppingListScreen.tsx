@@ -63,3 +63,35 @@ export const ShoppingListScreen: React.FC = () => {
     );
 };
 
+const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#f5f5f7',
+  },
+  container: {
+    flex: 1,
+    padding: 16,
+  },
+  headerTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#1c1c1e',
+    marginBottom: 16,
+    textAlign: 'center',
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  emptyText: {
+    fontSize: 16,
+    color: '#8e8e93',
+    textAlign: 'center',
+  },
+  listContent: {
+    paddingBottom: 16,
+  },
+});
+
+
