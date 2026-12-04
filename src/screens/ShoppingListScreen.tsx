@@ -27,4 +27,12 @@ export const ShoppingListScreen: React.FC = () => {
     dispatch(togglePurchased(id));
   };
 
+return(
+    <SafeAreaView style={styles.safeArea}>
+      <StatusBar barStyle="dark-content" />
+      <View style={styles.container}>
+        <Text style={styles.headerTitle}>Shopping List</Text>
 
+        {/* Input Form for adding items */}
+        <ItemInput onAddItem={handleAddItem} />
+)
