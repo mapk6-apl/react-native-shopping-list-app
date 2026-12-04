@@ -12,3 +12,14 @@ export const saveItems = async (items: ShoppingItem[]): Promise<void> => {
     console.error('Error saving items to AsyncStorage:', error);
   }
 };
+
+//Retrieves the shopping list items array from device storage
+export const loadItems = async (): Promise<ShoppingItem[]> => {
+  try {
+    const jsonValue = await AsyncStorage.getItem(STORAGE_KEY);
+    return jsonValue != null ? JSON.parse(jsonValue) : [];
+  } catch (error) {
+    console.error('Error loading items from AsyncStorage:', error);
+    return [];
+  }
+};
