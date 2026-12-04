@@ -6,3 +6,25 @@ import { addItem, editItem, deleteItem, togglePurchased, } from '../store/shoppi
 import { ItemInput } from '../components/ItemInput'; 
 import { ItemRow } from '../components/ItemRow';
 
+export const ShoppingListScreen: React.FC = () => {
+  // Extract items array from global Redux state
+  const items = useSelector((state: RootState) => state.shoppingList.items);
+  const dispatch = useDispatch();
+
+  const handleAddItem = (name: string, quantity: number) => {
+    dispatch(addItem({ name, quantity }));
+  };
+
+  const handleEditItem = (id: string, name: string, quantity: number) => {
+    dispatch(editItem({ id, name, quantity }));
+  };
+
+  const handleDeleteItem = (id: string) => {
+    dispatch(deleteItem(id));
+  };
+
+  const handleTogglePurchased = (id: string) => {
+    dispatch(togglePurchased(id));
+  };
+
+
