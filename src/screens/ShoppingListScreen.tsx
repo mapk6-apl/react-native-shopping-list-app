@@ -25,6 +25,17 @@ export const ShoppingListScreen: React.FC = () => {
         fetchStoredItems();
     }, [dispatch]);
 
+    // 2. Auto-save items to AsyncStorage whenever state updates
+    useEffect(() => {
+        // Skip saving on initial render to prevent overwriting stored data with empty array
+        if (isInitialMount.current) {
+            isInitialMount.current = false;
+            return;
+        }
+
+        saveItems(items);
+    }, [items]);
+
 
     const handleAddItem = (name: string, quantity: number) => {
         dispatch(addItem({ name, quantity }));
